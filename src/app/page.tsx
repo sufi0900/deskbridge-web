@@ -5,7 +5,6 @@ import {
   Chrome,
   FolderSync,
   Github,
-  KeyRound,
   Layers,
   Lock,
   Mic,
@@ -16,127 +15,108 @@ import {
   Sparkles,
   X,
 } from "lucide-react";
-import { InteractiveShowcase } from "@/components/InteractiveShowcase";
+import { InteractiveHeroDemo } from "@/components/InteractiveHeroDemo";
+import { ArchitectureDiagram } from "@/components/ArchitectureDiagram";
 import { LatestDownloadButton } from "@/components/LatestDownloadButton";
 import { FaqAccordion } from "@/components/FaqAccordion";
+import { HOME_FAQS } from "@/lib/faqs";
+import { JsonLd } from "@/components/JsonLd";
+import { faqSchema, softwareApplicationSchema } from "@/lib/schema";
 import { REPO_URL } from "@/lib/release";
 
-const FEATURES = [
+const BENTO_FEATURES = [
   {
+    span: "lg:col-span-2",
     icon: Paperclip,
-    accent: "text-emerald-400 bg-emerald-400/10 border-emerald-400/20",
-    title: "Phone-to-Browser Attachments",
-    desc: "Click 'Add file' on ChatGPT, Gemini, or WhatsApp Web on your PC and choose 'From phone' to pick a photo or PDF straight from Android — transferred and attached automatically.",
+    badge: "FLAGSHIP FEATURE",
+    accent: "text-[#B5F26B] border-[#B5F26B]/30 bg-[#B5F26B]/10",
+    title: "Direct Phone-to-Browser Attachments",
+    desc: "Stop emailing yourself photos or opening WhatsApp just to upload a picture to ChatGPT on your PC. Click any supported website's upload button, select 'From Phone', pick from Android's gallery, and watch it attach automatically.",
+    href: "/chrome-extension",
+    cta: "Explore Chrome Bridge",
   },
   {
+    span: "",
     icon: MousePointerClick,
-    accent: "text-violet-400 bg-violet-400/10 border-violet-400/20",
+    badge: "LOW LATENCY",
+    accent: "text-[#38BDF8] border-[#38BDF8]/30 bg-[#38BDF8]/10",
     title: "Precision Touchpad & Keyboard",
-    desc: "Move the cursor, scroll, right-click, and type from your phone's mobile composer with instant feedback and keyboard fallback shortcuts.",
+    desc: "Responsive wireless trackpad, gestures, scrolling, and mobile composer typing without awkward tiny desktop screen-pinching.",
+    href: "/use-cases/phone-to-pc-remote",
+    cta: "See Remote Control",
   },
   {
+    span: "",
     icon: FolderSync,
-    accent: "text-sky-400 bg-sky-400/10 border-sky-400/20",
+    badge: "UP TO 256 MIB",
+    accent: "text-[#38BDF8] border-[#38BDF8]/30 bg-[#38BDF8]/10",
     title: "Scoped Files & APK Transfers",
-    desc: "Browse only owner-approved folders on your PC, upload or download documents, and transfer Android APK packages up to 256 MiB.",
+    desc: "Browse strictly owner-approved Windows folders, upload/download documents, and transfer Android APK packages up to 256 MiB.",
+    href: "/features",
+    cta: "View All Features",
   },
   {
+    span: "",
     icon: Mic,
-    accent: "text-amber-400 bg-amber-400/10 border-amber-400/20",
+    badge: "ZERO DUPLICATE RECORDINGS",
+    accent: "text-[#B5F26B] border-[#B5F26B]/30 bg-[#B5F26B]/10",
     title: "Direct Website Voice Controls",
-    desc: "Trigger, mute/unmute, finish, or cancel website microphone capture directly from your phone without creating duplicate local audio recordings.",
+    desc: "Observe live speech meters and control website microphone mute, resume, finish, and cancel straight from your phone.",
+    href: "/chrome-extension",
+    cta: "How Voice Bridge Works",
   },
   {
+    span: "",
     icon: Layers,
-    accent: "text-fuchsia-400 bg-fuchsia-400/10 border-fuchsia-400/20",
-    title: "System Tray Control Panel",
-    desc: "Clean dark-theme Windows Control Panel with 1-click pairing codes, device approval, per-device tools toggles, Tailscale setup, and GitHub update alerts.",
-  },
-  {
-    icon: Lock,
-    accent: "text-teal-400 bg-teal-400/10 border-teal-400/20",
-    title: "Loopback + Tailscale Privacy",
-    desc: "Binds exclusively to 127.0.0.1:8765. No open router ports, no public exposure, and no third-party relay servers ever touch your data.",
+    badge: "ZERO POWERSHELL",
+    accent: "text-[#F59E0B] border-[#F59E0B]/30 bg-[#F59E0B]/10",
+    title: "Windows System Tray Control Panel",
+    desc: "1-click 8-digit pairing codes, instant device approval, per-device tools permissions, Tailscale setup, and automatic GitHub update alerts.",
+    href: "/download",
+    cta: "Get the Windows Installer",
   },
 ];
 
-const STEPS = [
-  {
-    step: "01",
-    title: "Install DeskBridge on Windows",
-    desc: "Run DeskBridge-Setup.exe (no admin prompt or Python required). DeskBridge launches cleanly in your Windows System Tray.",
-  },
-  {
-    step: "02",
-    title: "Connect Privately via Tailscale",
-    desc: "Click 'Setup Tailscale' in the Control Panel to create your private HTTPS link (https://<your-pc>.ts.net) accessible only on your own devices.",
-  },
-  {
-    step: "03",
-    title: "Pair Once & Control Everything",
-    desc: "Generate a single-use 8-digit pairing code, enter it on Android Chrome, click Approve — and start controlling your PC or attaching phone files directly into PC websites.",
-  },
-];
-
-const COMPARISON = [
-  {
-    feature: "Phone → PC ChatGPT / Website File Attach",
-    deskbridge: true,
-    traditional: false,
-  },
-  {
-    feature: "Zero Third-Party Cloud Relay",
-    deskbridge: true,
-    traditional: false,
-  },
-  {
-    feature: "Mobile-First Touchpad & Composer (No Tiny Desktop Zoom)",
-    deskbridge: true,
-    traditional: false,
-  },
-  {
-    feature: "Works in Android Chrome (No Play Store App Needed)",
-    deskbridge: true,
-    traditional: false,
-  },
-  {
-    feature: "Free & MIT Open Source (No Commercial Limits)",
-    deskbridge: true,
-    traditional: false,
-  },
+const QUICK_COMPARE = [
+  { label: "Direct Phone → ChatGPT / PC Chrome File Attach", db: true, other: false },
+  { label: "Zero Third-Party Cloud Relay (Loopback + Tailscale)", db: true, other: false },
+  { label: "Works in Android Chrome (Zero Play Store App)", db: true, other: false },
+  { label: "Per-Device Tools Permission & Instant Revocation", db: true, other: false },
+  { label: "100% Free & MIT Open Source Forever", db: true, other: false },
 ];
 
 export default function HomePage() {
   return (
     <div className="relative overflow-hidden">
+      <JsonLd data={softwareApplicationSchema()} />
+      <JsonLd data={faqSchema(HOME_FAQS)} />
+
       {/* HERO */}
-      <section className="relative border-b border-white/10 bg-grid">
-        <div className="hero-glow pointer-events-none absolute inset-0" />
-        <div className="relative mx-auto max-w-6xl px-4 pb-20 pt-16 sm:px-6 sm:pt-24">
+      <section className="relative border-b border-[#222938] bg-architectural-grid">
+        <div className="hero-atmosphere pointer-events-none absolute inset-0" />
+        <div className="relative mx-auto max-w-6xl px-4 pb-20 pt-14 sm:px-6 sm:pt-22">
           <div className="mx-auto max-w-3xl text-center">
             <Link
               href="/changelog"
-              className="inline-flex items-center gap-2 rounded-full border border-violet-400/25 bg-violet-400/10 px-4 py-1.5 text-xs font-medium text-violet-300 transition hover:bg-violet-400/15"
+              className="inline-flex items-center gap-2 rounded-full border border-[#B5F26B]/30 bg-[#11141B]/90 px-4 py-1.5 font-mono text-xs font-medium text-[#B5F26B] transition hover:border-[#B5F26B]/60"
             >
               <Sparkles className="h-3.5 w-3.5" />
-              New: Windows .exe Installer &amp; System Tray Control Panel (v1.1.0)
+              v1.1.0 Live — Windows .exe Installer &amp; System Tray App
               <ArrowRight className="h-3.5 w-3.5" />
             </Link>
 
-            <h1 className="mt-6 text-4xl font-extrabold tracking-tight text-white sm:text-6xl leading-[1.08]">
+            <h1 className="mt-6 font-display text-4xl font-bold tracking-[-0.03em] text-[#F4F6FA] sm:text-6xl leading-[1.06]">
               Control your Windows PC{" "}
-              <span className="bg-gradient-to-r from-violet-400 via-fuchsia-300 to-emerald-300 bg-clip-text text-transparent">
-                privately from your phone.
-              </span>
+              <span className="text-[#B5F26B]">privately</span> from your phone.
             </h1>
 
-            <p className="mx-auto mt-6 max-w-2xl text-base sm:text-lg leading-relaxed text-slate-300">
-              Touchpad, keyboard, approved file &amp; APK transfers, website voice controls, and{" "}
-              <strong className="font-semibold text-white">
-                direct phone-to-Chrome attachments
+            <p className="mx-auto mt-6 max-w-2xl text-base sm:text-lg leading-relaxed text-[#94A0B8]">
+              Wireless touchpad, keyboard, approved file &amp; APK transfers, website voice
+              controls, and{" "}
+              <strong className="font-semibold text-[#F4F6FA]">
+                direct phone-to-Chrome attachments for ChatGPT &amp; Gemini
               </strong>{" "}
-              for ChatGPT, Gemini, and more — running 100% locally on your PC over private
-              Tailscale HTTPS.
+              — running 100% locally on Windows over your private Tailscale HTTPS network.
             </p>
 
             <div className="mt-9 flex flex-col items-center justify-center gap-3.5 sm:flex-row">
@@ -145,232 +125,242 @@ export default function HomePage() {
                 href={REPO_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/5 px-6 py-3.5 text-base font-medium text-white transition hover:border-white/25 hover:bg-white/10"
+                className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#222938] bg-[#11141B] px-6 py-3.5 text-base font-semibold text-[#F4F6FA] transition hover:border-[#38BDF8]/50 hover:bg-[#171C26]"
               >
                 <Github className="h-5 w-5" />
-                Star on GitHub
+                View Source on GitHub
               </a>
             </div>
 
-            <div className="mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs text-slate-400">
+            <div className="mt-7 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 font-mono text-xs text-[#94A0B8]">
               <span className="inline-flex items-center gap-1.5">
-                <ShieldCheck className="h-4 w-4 text-emerald-400" /> Local-first &amp; Private
+                <ShieldCheck className="h-4 w-4 text-[#B5F26B]" /> Free &amp; MIT Open Source
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <MonitorSmartphone className="h-4 w-4 text-violet-400" /> Windows 10/11 + Android Chrome
+                <Lock className="h-4 w-4 text-[#38BDF8]" /> Zero Cloud Relay
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <Chrome className="h-4 w-4 text-sky-400" /> Chrome Extension Included
+                <MonitorSmartphone className="h-4 w-4 text-[#B5F26B]" /> Windows 10/11 + Android Chrome
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <Chrome className="h-4 w-4 text-[#38BDF8]" /> Chrome Bridge Included
               </span>
             </div>
           </div>
 
-          <InteractiveShowcase />
+          <InteractiveHeroDemo />
         </div>
       </section>
 
-      {/* FEATURES BENTO */}
-      <section id="features" className="mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-24">
-        <div className="mx-auto max-w-2xl text-center">
-          <p className="text-xs font-semibold uppercase tracking-widest text-violet-400">
-            Built for Everyday Workflows
-          </p>
-          <h2 className="mt-3 text-3xl font-bold tracking-tight text-white sm:text-4xl">
-            Everything you need between your phone and PC
-          </h2>
-          <p className="mt-4 text-sm sm:text-base text-slate-400">
-            Designed for speed, security, and real daily use — especially sending phone photos into
-            PC web apps without emailing yourself or opening messaging apps.
-          </p>
+      {/* BENTO FEATURES */}
+      <section className="mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-24">
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+          <div className="max-w-2xl">
+            <p className="font-mono text-xs font-semibold uppercase tracking-widest text-[#B5F26B]">
+              Core Capabilities
+            </p>
+            <h2 className="mt-2 font-display text-3xl font-bold tracking-[-0.02em] text-[#F4F6FA] sm:text-4xl">
+              Built for real phone-to-PC workflows
+            </h2>
+          </div>
+          <Link
+            href="/features"
+            className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#B5F26B] hover:underline"
+          >
+            Explore all 6 modules <ArrowRight className="h-4 w-4" />
+          </Link>
         </div>
 
-        <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {FEATURES.map((item) => {
-            const Icon = item.icon;
+        <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {BENTO_FEATURES.map((f) => {
+            const Icon = f.icon;
             return (
               <div
-                key={item.title}
-                className="rounded-2xl border border-white/10 bg-[#11131b] p-6 transition hover:border-violet-400/30 hover:bg-[#141722]"
+                key={f.title}
+                className={`group flex flex-col justify-between rounded-2xl border border-[#222938] bg-[#11141B] p-6 transition hover:border-[#B5F26B]/40 hover:bg-[#141821] ${f.span}`}
               >
-                <div className={`inline-flex h-11 w-11 items-center justify-center rounded-xl border ${item.accent}`}>
-                  <Icon className="h-5 w-5" />
+                <div>
+                  <div className="flex items-center justify-between gap-3">
+                    <div className={`inline-flex h-11 w-11 items-center justify-center rounded-xl border ${f.accent}`}>
+                      <Icon className="h-5 w-5" />
+                    </div>
+                    <span className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[#647087]">
+                      {f.badge}
+                    </span>
+                  </div>
+                  <h3 className="mt-5 font-display text-xl font-bold text-[#F4F6FA]">{f.title}</h3>
+                  <p className="mt-2.5 text-sm leading-relaxed text-[#94A0B8]">{f.desc}</p>
                 </div>
-                <h3 className="mt-4 text-lg font-semibold text-white">{item.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-slate-400">{item.desc}</p>
+                <Link
+                  href={f.href}
+                  className="mt-6 inline-flex items-center gap-1.5 text-xs font-semibold text-[#B5F26B] group-hover:translate-x-0.5 transition"
+                >
+                  {f.cta} <ArrowRight className="h-3.5 w-3.5" />
+                </Link>
               </div>
             );
           })}
         </div>
       </section>
 
-      {/* HOW IT WORKS */}
-      <section id="how-it-works" className="border-y border-white/10 bg-[#0b0d13]">
-        <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-24">
-          <div className="mx-auto max-w-2xl text-center">
-            <p className="text-xs font-semibold uppercase tracking-widest text-emerald-400">
-              2-Minute Setup
+      {/* ZERO-CLOUD ARCHITECTURE */}
+      <section className="border-y border-[#222938] bg-[#0C0E13]">
+        <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
+          <ArchitectureDiagram />
+          <div className="mt-8 flex flex-wrap items-center justify-between gap-4">
+            <p className="text-sm text-[#94A0B8]">
+              Want the full threat model, origin allowlists, and pairing lifecycle?
             </p>
-            <h2 className="mt-3 text-3xl font-bold tracking-tight text-white sm:text-4xl">
-              From download to connected in three steps
-            </h2>
-          </div>
-
-          <div className="mt-14 grid gap-6 md:grid-cols-3">
-            {STEPS.map((s) => (
-              <div
-                key={s.step}
-                className="relative rounded-2xl border border-white/10 bg-[#11131b] p-6"
-              >
-                <span className="font-mono text-xs font-bold tracking-widest text-violet-400">
-                  STEP {s.step}
-                </span>
-                <h3 className="mt-3 text-lg font-semibold text-white">{s.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-slate-400">{s.desc}</p>
-              </div>
-            ))}
-          </div>
-
-          <div className="mt-10 text-center">
             <Link
-              href="/docs"
-              className="inline-flex items-center gap-2 text-sm font-medium text-violet-400 hover:text-violet-300 transition"
+              href="/security"
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#38BDF8] hover:underline"
             >
-              Read the complete Setup &amp; Chrome Extension Guide
-              <ArrowRight className="h-4 w-4" />
+              Read the Security Architecture <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
         </div>
       </section>
 
-      {/* COMPARISON */}
-      <section className="mx-auto max-w-5xl px-4 py-20 sm:px-6">
+      {/* 3-STEP QUICK START */}
+      <section className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
         <div className="mx-auto max-w-2xl text-center">
-          <p className="text-xs font-semibold uppercase tracking-widest text-violet-400">
-            Why DeskBridge?
+          <p className="font-mono text-xs font-semibold uppercase tracking-widest text-[#38BDF8]">
+            3-Minute Setup
           </p>
-          <h2 className="mt-3 text-3xl font-bold tracking-tight text-white sm:text-4xl">
-            Built for phone-to-PC productivity, not clunky screen-pinching
+          <h2 className="mt-2 font-display text-3xl font-bold tracking-[-0.02em] text-[#F4F6FA] sm:text-4xl">
+            Download, pair once, stay connected privately
           </h2>
         </div>
 
-        <div className="mt-12 overflow-hidden rounded-2xl border border-white/10 bg-[#11131b]">
-          <table className="w-full text-left text-sm">
-            <thead>
-              <tr className="border-b border-white/10 bg-white/[0.03]">
-                <th className="px-5 py-4 font-semibold text-slate-300">Capability</th>
-                <th className="px-5 py-4 text-center font-semibold text-violet-300">DeskBridge</th>
-                <th className="px-5 py-4 text-center font-semibold text-slate-400">
-                  Traditional Remote Desktop
-                </th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-white/10">
-              {COMPARISON.map((row) => (
-                <tr key={row.feature} className="hover:bg-white/[0.02]">
-                  <td className="px-5 py-4 text-slate-200">{row.feature}</td>
-                  <td className="px-5 py-4 text-center">
-                    <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-emerald-400/15 text-emerald-400">
-                      <Check className="h-4 w-4" />
-                    </span>
-                  </td>
-                  <td className="px-5 py-4 text-center">
-                    <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-white/5 text-slate-500">
-                      <X className="h-4 w-4" />
-                    </span>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+        <div className="mt-12 grid gap-5 md:grid-cols-3">
+          {[
+            {
+              n: "01",
+              title: "Run DeskBridge-Setup.exe",
+              desc: "Per-user Windows 10/11 installer — no admin prompt or Python required. Launches cleanly into your Windows System Tray.",
+            },
+            {
+              n: "02",
+              title: "Click Setup Tailscale",
+              desc: "Creates your private https://<your-pc>.ts.net URL using tailscale serve — reachable only from your own signed-in devices.",
+            },
+            {
+              n: "03",
+              title: "Pair With an 8-Digit Code",
+              desc: "Generate a single-use code in the Control Panel, submit on Android Chrome, click Approve — Tools & Chrome attachments unlock immediately.",
+            },
+          ].map((s) => (
+            <div key={s.n} className="rounded-2xl border border-[#222938] bg-[#11141B] p-6">
+              <span className="font-mono text-xs font-bold text-[#B5F26B]">STEP {s.n}</span>
+              <h3 className="mt-3 font-display text-lg font-bold text-[#F4F6FA]">{s.title}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-[#94A0B8]">{s.desc}</p>
+            </div>
+          ))}
+        </div>
+
+        <div className="mt-8 text-center">
+          <Link
+            href="/docs"
+            className="inline-flex items-center gap-2 text-sm font-semibold text-[#B5F26B] hover:underline"
+          >
+            Open the full Setup &amp; Chrome Extension Guide <ArrowRight className="h-4 w-4" />
+          </Link>
         </div>
       </section>
 
-      {/* SECURITY */}
-      <section id="security" className="border-y border-white/10 bg-[#0b0d13]">
-        <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
-          <div className="grid items-center gap-10 lg:grid-cols-2">
+      {/* COMPARISON SNAPSHOT */}
+      <section className="border-y border-[#222938] bg-[#0C0E13]">
+        <div className="mx-auto max-w-5xl px-4 py-20 sm:px-6">
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-widest text-emerald-400">
-                Security by Architecture
+              <p className="font-mono text-xs font-semibold uppercase tracking-widest text-[#B5F26B]">
+                Why Switch
               </p>
-              <h2 className="mt-3 text-3xl font-bold tracking-tight text-white sm:text-4xl">
-                Your PC stays under your lock and key
+              <h2 className="mt-2 font-display text-3xl font-bold tracking-[-0.02em] text-[#F4F6FA]">
+                DeskBridge vs. traditional remote tools
               </h2>
-              <p className="mt-4 text-sm sm:text-base leading-relaxed text-slate-400">
-                Every design choice in DeskBridge prioritizes explicit owner consent and minimal
-                attack surface — no wildcards, no open LAN ports, and no third-party accounts.
-              </p>
             </div>
+            <Link
+              href="/compare"
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#38BDF8] hover:underline"
+            >
+              See full comparison (Phone Link, Unified Remote, KDE Connect, RustDesk)
+              <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
 
-            <div className="grid gap-4 sm:grid-cols-2">
-              {[
-                {
-                  icon: Lock,
-                  title: "Loopback-Only Server",
-                  text: "Listens strictly on 127.0.0.1:8765 with strict Origin & Host allowlists.",
-                },
-                {
-                  icon: KeyRound,
-                  title: "Single-Use 8-Digit Codes",
-                  text: "Codes expire in 5 minutes and require explicit approval directly on your PC.",
-                },
-                {
-                  icon: ShieldCheck,
-                  title: "Per-Device Tools Control",
-                  text: "Enable or revoke file, app, and attachment permissions per device instantly.",
-                },
-                {
-                  icon: FolderSync,
-                  title: "Protected Local Data",
-                  text: "Keys and SQLite session state live locally in %LOCALAPPDATA% with ACL protection.",
-                },
-              ].map((card) => {
-                const Icon = card.icon;
-                return (
-                  <div
-                    key={card.title}
-                    className="rounded-xl border border-white/10 bg-[#11131b] p-5"
-                  >
-                    <Icon className="h-5 w-5 text-emerald-400" />
-                    <h3 className="mt-3 text-sm font-semibold text-white">{card.title}</h3>
-                    <p className="mt-1.5 text-xs leading-relaxed text-slate-400">{card.text}</p>
-                  </div>
-                );
-              })}
-            </div>
+          <div className="mt-10 overflow-hidden rounded-2xl border border-[#222938] bg-[#11141B]">
+            <table className="w-full text-left text-sm">
+              <thead>
+                <tr className="border-b border-[#222938] bg-[#171C26]">
+                  <th className="px-5 py-4 font-display font-semibold text-[#F4F6FA]">Capability</th>
+                  <th className="px-5 py-4 text-center font-display font-bold text-[#B5F26B]">
+                    DeskBridge
+                  </th>
+                  <th className="px-5 py-4 text-center font-display font-semibold text-[#94A0B8]">
+                    Typical Remote Apps
+                  </th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-[#222938]">
+                {QUICK_COMPARE.map((row) => (
+                  <tr key={row.label} className="hover:bg-white/[0.02]">
+                    <td className="px-5 py-4 text-[#F4F6FA]">{row.label}</td>
+                    <td className="px-5 py-4 text-center">
+                      <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-[#B5F26B]/15 text-[#B5F26B]">
+                        <Check className="h-4 w-4" />
+                      </span>
+                    </td>
+                    <td className="px-5 py-4 text-center">
+                      <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-white/5 text-[#647087]">
+                        <X className="h-4 w-4" />
+                      </span>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           </div>
         </div>
       </section>
 
       {/* FAQ */}
-      <section id="faq" className="mx-auto max-w-4xl px-4 py-20 sm:px-6">
+      <section className="mx-auto max-w-4xl px-4 py-20 sm:px-6">
         <div className="mx-auto max-w-2xl text-center mb-10">
-          <p className="text-xs font-semibold uppercase tracking-widest text-violet-400">FAQ</p>
-          <h2 className="mt-3 text-3xl font-bold tracking-tight text-white">
-            Frequently asked questions
+          <p className="font-mono text-xs font-semibold uppercase tracking-widest text-[#B5F26B]">
+            FAQ
+          </p>
+          <h2 className="mt-2 font-display text-3xl font-bold tracking-[-0.02em] text-[#F4F6FA]">
+            Common questions
           </h2>
         </div>
-        <FaqAccordion />
+        <FaqAccordion items={HOME_FAQS} />
       </section>
 
-      {/* FINAL CTA */}
+      {/* FINAL DOWNLOAD CTA */}
       <section className="mx-auto max-w-5xl px-4 pb-24 sm:px-6">
-        <div className="rounded-3xl border border-violet-400/25 bg-gradient-to-br from-violet-500/15 via-[#12141f] to-emerald-500/10 p-8 sm:p-12 text-center">
-          <h2 className="text-2xl sm:text-4xl font-bold tracking-tight text-white">
-            Ready to bridge your phone and Windows PC?
-          </h2>
-          <p className="mx-auto mt-4 max-w-xl text-sm sm:text-base text-slate-300">
-            Free, open source, and private forever. Download the Windows installer and pair your
-            Android phone in under two minutes.
-          </p>
-          <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
-            <LatestDownloadButton size="lg" />
-            <Link
-              href="/docs"
-              className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/5 px-6 py-3.5 text-base font-medium text-white transition hover:bg-white/10"
-            >
-              Read Setup Guide
-            </Link>
+        <div className="relative overflow-hidden rounded-3xl border border-[#B5F26B]/30 bg-[#11141B] p-8 sm:p-14 text-center">
+          <div className="hero-atmosphere pointer-events-none absolute inset-0" />
+          <div className="relative">
+            <span className="inline-flex items-center gap-2 rounded-full border border-[#B5F26B]/30 bg-[#B5F26B]/10 px-3.5 py-1 font-mono text-xs text-[#B5F26B]">
+              100% Free • MIT Open Source • No Account Required
+            </span>
+            <h2 className="mt-5 font-display text-3xl sm:text-4xl font-bold tracking-[-0.02em] text-[#F4F6FA]">
+              Bridge your Android phone and Windows PC today.
+            </h2>
+            <p className="mx-auto mt-4 max-w-xl text-sm sm:text-base text-[#94A0B8]">
+              Download the Windows installer, pair privately over Tailscale HTTPS, and stop
+              sending files to yourself forever.
+            </p>
+            <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
+              <LatestDownloadButton size="lg" />
+              <Link
+                href="/docs"
+                className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#222938] bg-[#090B0E] px-6 py-3.5 text-base font-semibold text-[#F4F6FA] transition hover:border-[#38BDF8]/50"
+              >
+                Read Setup Guide
+              </Link>
+            </div>
           </div>
         </div>
       </section>

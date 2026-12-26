@@ -1,193 +1,215 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { Chrome, Download, KeyRound, ShieldCheck, Smartphone, Wrench } from "lucide-react";
 import { CopyCommand } from "@/components/CopyCommand";
+import { JsonLd } from "@/components/JsonLd";
+import { howToSchema } from "@/lib/schema";
 
-export const metadata = {
-  title: "Setup Guide — DeskBridge",
+export const metadata: Metadata = {
+  title: "Setup Guide & Documentation",
   description:
-    "Step-by-step guide to install DeskBridge on Windows, pair your Android phone privately with Tailscale, and enable Chrome phone-to-PC attachments.",
+    "Step-by-step DeskBridge setup guide: Windows installer, Tailscale private HTTPS phone pairing, Chrome extension native bridge, and PowerShell CLI reference.",
 };
+
+const TOC = [
+  { id: "install", label: "1. Windows Installer" },
+  { id: "tailscale", label: "2. Android & Tailscale" },
+  { id: "pairing", label: "3. 8-Digit Pairing" },
+  { id: "chrome-bridge", label: "4. Chrome Extension" },
+  { id: "cli", label: "5. Developer / CLI" },
+];
 
 export default function DocsPage() {
   return (
-    <div className="mx-auto max-w-4xl px-4 py-16 sm:px-6 sm:py-20">
-      <div>
-        <p className="text-xs font-semibold uppercase tracking-widest text-violet-400">
-          Documentation
-        </p>
-        <h1 className="mt-2 text-3xl sm:text-5xl font-extrabold tracking-tight text-white">
-          DeskBridge Setup Guide
-        </h1>
-        <p className="mt-4 text-sm sm:text-base text-slate-400">
-          Follow these steps to install DeskBridge on Windows, pair your Android phone over private
-          Tailscale HTTPS, and enable direct phone-to-Chrome attachments.
-        </p>
-      </div>
+    <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20">
+      <JsonLd data={howToSchema()} />
 
-      <div className="mt-12 space-y-10">
-        {/* Section 1 */}
-        <section className="rounded-2xl border border-white/10 bg-[#11131b] p-6 sm:p-8">
-          <div className="flex items-center gap-3">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-violet-400/15 text-violet-300">
-              <Download className="h-5 w-5" />
-            </div>
-            <h2 className="text-xl font-bold text-white">1. Install &amp; Launch on Windows</h2>
-          </div>
-          <ol className="mt-5 list-decimal space-y-3 pl-5 text-sm leading-relaxed text-slate-300">
-            <li>
-              Download{" "}
-              <Link href="/download" className="font-medium text-violet-400 hover:underline">
-                DeskBridge-Setup.exe
-              </Link>{" "}
-              and run the installer (no admin prompt required).
-            </li>
-            <li>
-              Optionally check <strong>Start DeskBridge automatically when Windows starts</strong>{" "}
-              so it stays quietly ready in your Windows System Tray.
-            </li>
-            <li>
-              When the <strong>DeskBridge Control Panel</strong> opens, confirm the status reads{" "}
-              <span className="font-semibold text-emerald-400">● Online</span> on{" "}
-              <code className="rounded bg-white/10 px-1.5 py-0.5 text-xs">http://127.0.0.1:8765</code>.
-            </li>
-          </ol>
-        </section>
-
-        {/* Section 2 */}
-        <section className="rounded-2xl border border-white/10 bg-[#11131b] p-6 sm:p-8">
-          <div className="flex items-center gap-3">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-400/15 text-emerald-300">
-              <Smartphone className="h-5 w-5" />
-            </div>
-            <h2 className="text-xl font-bold text-white">
-              2. Connect Your Android Phone Privately (Tailscale)
-            </h2>
-          </div>
-          <p className="mt-3 text-sm text-slate-400">
-            DeskBridge never opens public router ports. Instead, it uses your private Tailscale
-            network so only your signed-in devices can reach your PC over HTTPS.
-          </p>
-          <ol className="mt-4 list-decimal space-y-3 pl-5 text-sm leading-relaxed text-slate-300">
-            <li>
-              Install{" "}
-              <a
-                href="https://tailscale.com/download"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="font-medium text-emerald-400 hover:underline"
+      <div className="grid gap-10 lg:grid-cols-12">
+        {/* Sticky Sidebar */}
+        <aside className="lg:col-span-3">
+          <div className="sticky top-24 rounded-2xl border border-[#222938] bg-[#11141B] p-5">
+            <p className="font-mono text-[11px] font-semibold uppercase tracking-widest text-[#B5F26B]">
+              On This Page
+            </p>
+            <nav className="mt-3 flex flex-col gap-1.5 text-sm">
+              {TOC.map((item) => (
+                <a
+                  key={item.id}
+                  href={`#${item.id}`}
+                  className="rounded-lg px-2.5 py-1.5 text-[#94A0B8] transition hover:bg-[#171C26] hover:text-[#F4F6FA]"
+                >
+                  {item.label}
+                </a>
+              ))}
+            </nav>
+            <div className="mt-5 border-t border-[#222938] pt-4">
+              <Link
+                href="/download"
+                className="block rounded-lg bg-[#B5F26B] px-3 py-2 text-center text-xs font-bold text-[#090B0E] hover:bg-[#c6f789]"
               >
-                Tailscale
-              </a>{" "}
-              on both your Windows PC and Android phone, and sign in to the same account.
-            </li>
-            <li>
-              In the DeskBridge Control Panel, click <strong>Setup Tailscale</strong>. DeskBridge
-              configures private <code className="rounded bg-white/10 px-1.5 py-0.5 text-xs">tailscale serve</code>{" "}
-              and displays your private phone URL (e.g.{" "}
-              <code className="rounded bg-white/10 px-1.5 py-0.5 text-xs">https://your-pc.ts.net</code>).
-            </li>
-            <li>
-              Open that HTTPS URL in <strong>Chrome on your Android phone</strong> (with Tailscale
-              turned on, not Incognito).
-            </li>
-          </ol>
-        </section>
-
-        {/* Section 3 */}
-        <section className="rounded-2xl border border-white/10 bg-[#11131b] p-6 sm:p-8">
-          <div className="flex items-center gap-3">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-violet-400/15 text-violet-300">
-              <KeyRound className="h-5 w-5" />
+                Download Windows .exe
+              </Link>
             </div>
-            <h2 className="text-xl font-bold text-white">3. Pair Your Phone (8-Digit Code)</h2>
           </div>
-          <ol className="mt-4 list-decimal space-y-3 pl-5 text-sm leading-relaxed text-slate-300">
-            <li>
-              Click <strong>Generate 8-Digit Code</strong> in the DeskBridge Control Panel (codes
-              are single-use and valid for 5 minutes).
-            </li>
-            <li>
-              Enter the code on your phone dashboard and tap <strong>Request connection →</strong>.
-            </li>
-            <li>
-              <strong>Keep the &ldquo;Waiting for approval&rdquo; screen open on your phone</strong>{" "}
-              while you click <strong>Approve</strong> in the DeskBridge Control Panel on your PC.
-            </li>
-            <li>
-              Keep <strong>Automatically enable Tools permission on approve</strong> checked so file
-              transfers and phone-to-Chrome attachments work immediately.
-            </li>
-          </ol>
-        </section>
+        </aside>
 
-        {/* Section 4 */}
-        <section className="rounded-2xl border border-white/10 bg-[#11131b] p-6 sm:p-8">
-          <div className="flex items-center gap-3">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-sky-400/15 text-sky-300">
-              <Chrome className="h-5 w-5" />
+        {/* Main Content */}
+        <div className="lg:col-span-9 space-y-8">
+          <div>
+            <p className="font-mono text-xs font-semibold uppercase tracking-widest text-[#38BDF8]">
+              Documentation
+            </p>
+            <h1 className="mt-2 font-display text-3xl sm:text-5xl font-bold tracking-[-0.03em] text-[#F4F6FA]">
+              DeskBridge Setup Guide
+            </h1>
+            <p className="mt-3 text-sm sm:text-base text-[#94A0B8]">
+              Go from download to controlling your PC and attaching phone photos directly into
+              Chrome in under 3 minutes.
+            </p>
+          </div>
+
+          <section id="install" className="scroll-mt-24 rounded-2xl border border-[#222938] bg-[#11141B] p-6 sm:p-8">
+            <div className="flex items-center gap-3">
+              <Download className="h-5 w-5 text-[#B5F26B]" />
+              <h2 className="font-display text-xl font-bold text-[#F4F6FA]">
+                1. Install &amp; Launch on Windows 10 / 11
+              </h2>
             </div>
-            <h2 className="text-xl font-bold text-white">
-              4. Enable Phone-to-PC Chrome Attachments &amp; Voice
-            </h2>
-          </div>
-          <ol className="mt-4 list-decimal space-y-3 pl-5 text-sm leading-relaxed text-slate-300">
-            <li>
-              In the DeskBridge Control Panel, click <strong>Register Chrome Extension</strong> and
-              open the bundled <code className="rounded bg-white/10 px-1.5 py-0.5 text-xs">chrome-extension</code> folder.
-            </li>
-            <li>
-              In Google Chrome on your PC, go to{" "}
-              <code className="rounded bg-white/10 px-1.5 py-0.5 text-xs">chrome://extensions</code>,
-              enable <strong>Developer mode</strong>, click <strong>Load unpacked</strong>, and
-              select <code className="rounded bg-white/10 px-1.5 py-0.5 text-xs">chrome-extension</code>.
-            </li>
-            <li>
-              Copy the 32-letter <strong>Extension ID</strong> shown on the card and paste it into
-              DeskBridge&apos;s prompt to register the Native Messaging host automatically.
-            </li>
-            <li>
-              Visit a website (like ChatGPT or Gemini), click the{" "}
-              <strong>DeskBridge - Phone Attachments</strong> icon in Chrome&apos;s toolbar →{" "}
-              <strong>Enable this website</strong>, and reload the tab.
-            </li>
-            <li>
-              Now click the website&apos;s <strong>Add file / Upload</strong> button → select{" "}
-              <strong>From phone</strong> → tap <strong>Choose phone file</strong> on your Android
-              dashboard.
-            </li>
-          </ol>
-        </section>
+            <ol className="mt-4 list-decimal space-y-2.5 pl-5 text-sm leading-relaxed text-[#94A0B8]">
+              <li>
+                Download{" "}
+                <Link href="/download" className="font-semibold text-[#B5F26B] hover:underline">
+                  DeskBridge-Setup.exe
+                </Link>{" "}
+                and run the installer (no admin elevation prompt required).
+              </li>
+              <li>
+                Check <strong>Start DeskBridge automatically when Windows starts</strong> if you
+                want it running silently in your System Tray after reboot.
+              </li>
+              <li>
+                In the DeskBridge Control Panel, confirm the status indicator reads{" "}
+                <span className="font-semibold text-[#B5F26B]">● Online</span> on{" "}
+                <code className="font-mono text-[#38BDF8]">http://127.0.0.1:8765</code>.
+              </li>
+            </ol>
+          </section>
 
-        {/* Section 5 */}
-        <section className="rounded-2xl border border-white/10 bg-[#11131b] p-6 sm:p-8">
-          <div className="flex items-center gap-3">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-amber-400/15 text-amber-300">
-              <Wrench className="h-5 w-5" />
+          <section id="tailscale" className="scroll-mt-24 rounded-2xl border border-[#222938] bg-[#11141B] p-6 sm:p-8">
+            <div className="flex items-center gap-3">
+              <Smartphone className="h-5 w-5 text-[#38BDF8]" />
+              <h2 className="font-display text-xl font-bold text-[#F4F6FA]">
+                2. Connect Your Android Phone Privately (Tailscale HTTPS)
+              </h2>
             </div>
-            <h2 className="text-xl font-bold text-white">5. CLI Commands (Developer Mode)</h2>
-          </div>
-          <p className="mt-3 text-sm text-slate-400">
-            If you run DeskBridge from source instead of the installer, you can also manage pairing
-            and readiness from PowerShell:
-          </p>
-          <div className="mt-4 space-y-3">
-            <CopyCommand
-              label="Owner pairing & device commands"
-              command={`.\\Owner.ps1 code\n.\\Owner.ps1 pending\n.\\Owner.ps1 approve REQUEST_ID\n.\\Owner.ps1 devices\n.\\Owner.ps1 tools-on DEVICE_ID\n.\\Owner.ps1 revoke DEVICE_ID`}
-            />
-            <CopyCommand label="Run local readiness check" command={`.\\Test-Readiness.ps1`} />
-          </div>
-        </section>
+            <ol className="mt-4 list-decimal space-y-2.5 pl-5 text-sm leading-relaxed text-[#94A0B8]">
+              <li>
+                Install{" "}
+                <a
+                  href="https://tailscale.com/download"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-semibold text-[#38BDF8] hover:underline"
+                >
+                  Tailscale
+                </a>{" "}
+                on Windows and Android and sign in to the same personal account.
+              </li>
+              <li>
+                In the DeskBridge Control Panel, click <strong>Setup Tailscale</strong>. DeskBridge
+                configures private <code className="font-mono text-[#38BDF8]">tailscale serve</code>{" "}
+                and shows your private HTTPS URL (e.g. <code className="font-mono text-[#F4F6FA]">https://your-pc.ts.net</code>).
+              </li>
+              <li>
+                Open that HTTPS URL in <strong>Android Chrome</strong> (regular tab, not Incognito,
+                with Tailscale toggled ON).
+              </li>
+            </ol>
+          </section>
 
-        {/* Privacy reminder */}
-        <div className="flex items-start gap-3 rounded-2xl border border-emerald-400/20 bg-emerald-400/5 p-5 text-sm text-emerald-200/90">
-          <ShieldCheck className="h-5 w-5 shrink-0 text-emerald-400 mt-0.5" />
-          <p>
-            <strong>Where is my data stored?</strong> All pairing keys, device sessions, and
-            approved folder settings are kept strictly on your PC in{" "}
-            <code className="rounded bg-black/30 px-1.5 py-0.5 text-xs">%LOCALAPPDATA%\PC-Assistant-Data</code>.
-            Updating DeskBridge never erases your paired devices.
-          </p>
+          <section id="pairing" className="scroll-mt-24 rounded-2xl border border-[#222938] bg-[#11141B] p-6 sm:p-8">
+            <div className="flex items-center gap-3">
+              <KeyRound className="h-5 w-5 text-[#B5F26B]" />
+              <h2 className="font-display text-xl font-bold text-[#F4F6FA]">
+                3. Pair Your Device (8-Digit Code)
+              </h2>
+            </div>
+            <ol className="mt-4 list-decimal space-y-2.5 pl-5 text-sm leading-relaxed text-[#94A0B8]">
+              <li>
+                Click <strong>Generate 8-Digit Code</strong> in the DeskBridge Control Panel (codes
+                are single-use and valid for 5 minutes).
+              </li>
+              <li>
+                Enter the code on your phone and tap <strong>Request connection →</strong>.
+              </li>
+              <li>
+                <strong>Keep the &ldquo;Waiting for approval&rdquo; screen open on your phone</strong>{" "}
+                while you click <strong>Approve</strong> on your PC.
+              </li>
+              <li>
+                Leave <strong>Automatically enable Tools permission on approve</strong> checked so
+                file transfers and phone-to-Chrome attachments work immediately.
+              </li>
+            </ol>
+          </section>
+
+          <section id="chrome-bridge" className="scroll-mt-24 rounded-2xl border border-[#222938] bg-[#11141B] p-6 sm:p-8">
+            <div className="flex items-center gap-3">
+              <Chrome className="h-5 w-5 text-[#38BDF8]" />
+              <h2 className="font-display text-xl font-bold text-[#F4F6FA]">
+                4. Enable Chrome Extension (Phone-to-PC Attachments &amp; Voice)
+              </h2>
+            </div>
+            <ol className="mt-4 list-decimal space-y-2.5 pl-5 text-sm leading-relaxed text-[#94A0B8]">
+              <li>
+                Click <strong>Register Chrome Extension</strong> in the DeskBridge Control Panel and
+                open the bundled <code className="font-mono text-[#F4F6FA]">chrome-extension</code> folder.
+              </li>
+              <li>
+                Open <code className="font-mono text-[#38BDF8]">chrome://extensions</code> in Chrome,
+                toggle <strong>Developer mode</strong> ON, click <strong>Load unpacked</strong>, and
+                select <code className="font-mono text-[#F4F6FA]">chrome-extension</code>.
+              </li>
+              <li>
+                Copy the 32-letter Extension ID shown on the card and paste it into DeskBridge&apos;s
+                registration dialog.
+              </li>
+              <li>
+                Visit ChatGPT, Gemini, or any upload website, click the{" "}
+                <strong>DeskBridge - Phone Attachments</strong> toolbar icon →{" "}
+                <strong>Enable this website</strong>, and reload the tab once.
+              </li>
+            </ol>
+          </section>
+
+          <section id="cli" className="scroll-mt-24 rounded-2xl border border-[#222938] bg-[#11141B] p-6 sm:p-8">
+            <div className="flex items-center gap-3">
+              <Wrench className="h-5 w-5 text-[#F59E0B]" />
+              <h2 className="font-display text-xl font-bold text-[#F4F6FA]">
+                5. PowerShell CLI Reference (Developer Mode)
+              </h2>
+            </div>
+            <p className="mt-3 text-sm text-[#94A0B8]">
+              Running from source? Every owner operation is also available from PowerShell:
+            </p>
+            <div className="mt-4 space-y-3">
+              <CopyCommand
+                label="Pairing & device management"
+                command={`.\\Owner.ps1 code\n.\\Owner.ps1 pending\n.\\Owner.ps1 approve REQUEST_ID\n.\\Owner.ps1 devices\n.\\Owner.ps1 tools-on DEVICE_ID\n.\\Owner.ps1 revoke DEVICE_ID`}
+              />
+              <CopyCommand label="Verify local readiness" command={`.\\Test-Readiness.ps1`} />
+            </div>
+          </section>
+
+          <div className="flex items-start gap-3 rounded-2xl border border-[#B5F26B]/25 bg-[#B5F26B]/5 p-5 text-sm text-[#F4F6FA]">
+            <ShieldCheck className="h-5 w-5 shrink-0 text-[#B5F26B] mt-0.5" />
+            <p className="text-[#94A0B8]">
+              <strong className="text-[#F4F6FA]">Upgrade-safe data storage:</strong> All keys,
+              paired devices, and folder permissions live in{" "}
+              <code className="font-mono text-[#38BDF8]">%LOCALAPPDATA%\PC-Assistant-Data</code>,
+              completely separate from program files.
+            </p>
+          </div>
         </div>
       </div>
     </div>

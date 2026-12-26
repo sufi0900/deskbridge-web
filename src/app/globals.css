@@ -1,14 +1,21 @@
 @import "tailwindcss";
 
+@theme inline {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
 :root {
-  --bg: #08090d;
-  --surface: #11131b;
-  --surface-elevated: #171a25;
-  --border: rgba(255, 255, 255, 0.08);
-  --text: #f3f5f9;
-  --muted: #9aa3b5;
-  --accent: #a78bfa;
-  --accent-2: #34d399;
+  --bg: #090B0E;
+  --surface: #11141B;
+  --surface-elevated: #171C26;
+  --border: #222938;
+  --text: #F4F6FA;
+  --muted: #94A0B8;
+  --lime: #B5F26B;
+  --cyan: #38BDF8;
+  --amber: #F59E0B;
 }
 
 html {
@@ -20,19 +27,36 @@ html {
 body {
   background-color: var(--bg);
   color: var(--text);
-  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
 }
 
-.bg-grid {
-  background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
-  background-size: 48px 48px;
+h1, h2, h3, .font-display {
+  font-family: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
 }
 
-.hero-glow {
+.font-mono {
+  font-family: var(--font-jetbrains-mono), ui-monospace, monospace;
+}
+
+.bg-architectural-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.032) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.032) 1px, transparent 1px);
+  background-size: 52px 52px;
+}
+
+.hero-atmosphere {
   background:
-    radial-gradient(60% 45% at 50% 0%, rgba(139, 92, 246, 0.22), transparent 70%),
-    radial-gradient(40% 35% at 80% 15%, rgba(52, 211, 153, 0.14), transparent 70%);
+    radial-gradient(55% 42% at 50% 0%, rgba(181, 242, 107, 0.13), transparent 72%),
+    radial-gradient(40% 35% at 85% 15%, rgba(56, 189, 248, 0.11), transparent 72%);
+}
+
+@keyframes signal-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(0.92); }
+}
+
+.animate-signal {
+  animation: signal-pulse 2.2s ease-in-out infinite;
 }

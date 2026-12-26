@@ -27,7 +27,7 @@ export function LatestDownloadButton({
     <div className="inline-flex flex-col items-center sm:items-start">
       <a
         href={release.installerUrl}
-        className={`inline-flex items-center justify-center gap-2.5 rounded-xl bg-violet-400 font-semibold text-slate-950 shadow-lg shadow-violet-500/20 transition hover:bg-violet-300 ${
+        className={`inline-flex items-center justify-center gap-2.5 rounded-xl bg-[#B5F26B] font-bold text-[#090B0E] shadow-lg shadow-[#B5F26B]/15 transition hover:bg-[#c6f789] ${
           size === "lg" ? "px-6 py-3.5 text-base" : "px-5 py-2.5 text-sm"
         }`}
       >
@@ -35,8 +35,8 @@ export function LatestDownloadButton({
         Download for Windows ({release.tagName})
       </a>
       {showMeta && (
-        <span className="mt-2 text-xs text-slate-400">
-          {release.installerName} • {formatBytes(release.installerSizeBytes)} • Windows 10/11 (64-bit)
+        <span className="mt-2 font-mono text-[11px] text-[#94A0B8]">
+          {release.installerName} • {formatBytes(release.installerSizeBytes)} • Free &amp; Open Source
         </span>
       )}
     </div>
