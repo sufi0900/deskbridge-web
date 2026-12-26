@@ -12,6 +12,7 @@ const ROUTES = [
   { path: "/compare", priority: 0.85, freq: "monthly" as const },
   { path: "/security", priority: 0.85, freq: "monthly" as const },
   { path: "/docs", priority: 0.85, freq: "weekly" as const },
+  { path: "/troubleshooting", priority: 0.85, freq: "weekly" as const },
   { path: "/changelog", priority: 0.8, freq: "weekly" as const },
   { path: "/about", priority: 0.7, freq: "monthly" as const },
   { path: "/privacy", priority: 0.6, freq: "yearly" as const },

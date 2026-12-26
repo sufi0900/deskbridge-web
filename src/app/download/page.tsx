@@ -140,7 +140,10 @@ export default function DownloadPage() {
             DeskBridge is free, open-source software without a commercial code-signing certificate
             yet. If Windows Defender SmartScreen displays{" "}
             <em>&ldquo;Windows protected your PC&rdquo;</em>, click <strong>More info</strong> →{" "}
-            <strong>Run anyway</strong>, or verify the SHA-256 hash / build from source below.
+            <strong>Run anyway</strong>, or verify the SHA-256 hash / build from source below.{" "}
+            <Link href="/troubleshooting#smartscreen" className="font-semibold text-[#F59E0B] underline">
+              Read full SmartScreen &amp; Troubleshooting guide →
+            </Link>
           </p>
         </div>
       </div>

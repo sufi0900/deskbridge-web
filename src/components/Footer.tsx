@@ -43,6 +43,7 @@ export function Footer() {
             </h3>
             <ul className="mt-3.5 space-y-2.5 text-sm text-[#94A0B8]">
               <li><Link href="/docs" className="hover:text-[#B5F26B] transition">Setup Guide</Link></li>
+              <li><Link href="/troubleshooting" className="hover:text-[#B5F26B] transition">Troubleshooting</Link></li>
               <li><Link href="/security" className="hover:text-[#B5F26B] transition">Security Model</Link></li>
               <li><Link href="/changelog" className="hover:text-[#B5F26B] transition">Changelog</Link></li>
               <li><Link href="/about" className="hover:text-[#B5F26B] transition">About &amp; Brand Kit</Link></li>

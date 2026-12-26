@@ -42,12 +42,18 @@ export default function DocsPage() {
                 </a>
               ))}
             </nav>
-            <div className="mt-5 border-t border-[#222938] pt-4">
+            <div className="mt-5 border-t border-[#222938] pt-4 space-y-2">
               <Link
                 href="/download"
                 className="block rounded-lg bg-[#B5F26B] px-3 py-2 text-center text-xs font-bold text-[#090B0E] hover:bg-[#c6f789]"
               >
                 Download Windows .exe
+              </Link>
+              <Link
+                href="/troubleshooting"
+                className="block rounded-lg border border-[#222938] bg-[#090B0E] px-3 py-2 text-center text-xs font-semibold text-[#F4F6FA] hover:border-[#F59E0B]/50"
+              >
+                Error? Open Troubleshooting
               </Link>
             </div>
           </div>
