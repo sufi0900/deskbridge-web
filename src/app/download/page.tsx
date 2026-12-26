@@ -182,6 +182,24 @@ export default function DownloadPage() {
         </div>
       </div>
 
+      {/* Code Signing Policy (SignPath Foundation) */}
+      <div id="code-signing" className="mt-10 scroll-mt-24 rounded-2xl border border-[#222938] bg-[#11141B] p-6 sm:p-8">
+        <h2 className="font-display text-lg font-bold text-[#F4F6FA]">Code Signing Policy</h2>
+        <p className="mt-2 text-sm text-[#94A0B8]">
+          Free code signing provided by{" "}
+          <a href="https://signpath.io" target="_blank" rel="noopener noreferrer" className="text-[#B5F26B] hover:underline">SignPath.io</a>,
+          certificate by{" "}
+          <a href="https://signpath.org" target="_blank" rel="noopener noreferrer" className="text-[#B5F26B] hover:underline">SignPath Foundation</a>.
+          <span className="block mt-1 text-xs text-[#647087]">(Application pending — releases are unsigned until approval.)</span>
+        </p>
+        <ul className="mt-4 space-y-1.5 text-sm text-[#94A0B8]">
+          <li><strong className="text-[#F4F6FA]">Committers &amp; reviewers:</strong> <a href="https://github.com/sufi0900" className="text-[#38BDF8] hover:underline">sufi0900</a></li>
+          <li><strong className="text-[#F4F6FA]">Approvers:</strong> <a href="https://github.com/sufi0900" className="text-[#38BDF8] hover:underline">sufi0900</a></li>
+          <li>Only binaries built from the public <a href={REPO_URL} className="text-[#38BDF8] hover:underline">GitHub repository</a> by GitHub Actions are signed.</li>
+          <li><strong className="text-[#F4F6FA]">Privacy:</strong> This program will not transfer any information to other networked systems unless specifically requested by the user (the only automatic request is a read-only GitHub Releases update check). See <Link href="/privacy" className="text-[#38BDF8] hover:underline">Privacy Policy</Link>.</li>
+        </ul>
+      </div>
+
       {/* Download FAQs */}
       <div className="mt-12">
         <h2 className="mb-5 font-display text-xl font-bold text-[#F4F6FA]">Download &amp; Install FAQ</h2>
